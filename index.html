@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NVC Training System - Turning Feedback Into Medicine</title>
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>window.react = window.React;</script>
+  <script src="https://unpkg.com/lucide-react@latest/dist/umd/lucide-react.min.js"></script>
+  <style>
+    body { background: #f3f4f6; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    const { useState } = React;
+    const { Book, Users, Target, Heart, MessageCircle, Lightbulb, ChevronRight, ChevronDown, Play, CheckCircle } = LucideReact;
+
+
+const NVCTrainingSystem = () => {
+  const [activeModule, setActiveModule] = useState(null);
+  const [activeSection, setActiveSection] = useState('overview');
+  const [completedModules, setCompletedModules] = useState([]);
+
+  const toggleModule = (moduleId) => {
+    setActiveModule(activeModule === moduleId ? null : moduleId);
+  };
+
+  const markComplete = (moduleId) => {
+    if (!completedModules.includes(moduleId)) {
+      setCompletedModules([...completedModules, moduleId]);
+    }
+  };
+
+  const modules = [
+    {
+      id: 1,
+      title: "The Cost of How We Communicate Now",
+      icon: <MessageCircle className="w-6 h-6" />,
+      time: "15 min",
+      objective: "Understand the hidden costs of judgment-based feedback",
+      story: {
+        title: "The Airport Train Story",
+        content: "A man on the Dallas airport train repeatedly says 'I have NEVER seen a train go so slow!' His wife grows increasingly distressed, not knowing what he wants. Does he want her to push? To reassure him? To agree? She finally snaps: 'What do you want me to do about it? Get out and push?'",
+        lesson: "What he wanted: empathy and understanding. What she heard: an impossible demand. This is what happens when we don't express our needs clearly."
+      },
+      yourReality: [
+        { situation: "Manager to planner: 'You're being irresponsible'", impact: "Planner hears: I'm bad → Shame/defense → Problem persists" },
+        { situation: "Peer to peer: 'You never follow through'", impact: "Colleague hears: Attack → Resentment → Relationship damaged" },
+        { situation: "Junior to senior: Silence instead of feedback", impact: "Problem continues → Frustration builds → Eventually explodes" }
+      ],
+      keyPractice: "This week: Notice when you're evaluating ('You're irresponsible') vs. observing ('The confirmation came 3 hours after deadline'). Just notice. Don't change anything yet."
+    },
+    {
+      id: 2,
+      title: "The Four Components",
+      icon: <Target className="w-6 h-6" />,
+      time: "20 min",
+      objective: "Learn NVC's core structure for expressing feedback",
+      fourOptions: [
+        { name: "Blame ourselves", result: "Guilt, shame, stuck" },
+        { name: "Blame others", result: "Anger, resentment, distance" },
+        { name: "Sense our feelings & needs", result: "Clarity, power, growth" },
+        { name: "Sense their feelings & needs", result: "Connection, solutions, trust" }
+      ],
+      components: [
+        { 
+          name: "Observation", 
+          wrong: "You dropped the ball",
+          right: "The hotel confirmation wasn't in the client portal by 5pm",
+          tip: "Just the facts—what a camera would see"
+        },
+        { 
+          name: "Feeling", 
+          wrong: "I felt like you don't care",
+          right: "I felt panicked",
+          tip: "An actual emotion, not a thought about them"
+        },
+        { 
+          name: "Need", 
+          wrong: "Because you should be more careful",
+          right: "Because I need to trust our team has each other's backs",
+          tip: "Universal human need, not a strategy"
+        },
+        { 
+          name: "Request", 
+          wrong: "Don't let this happen again",
+          right: "Would you send me a quick Slack when confirmations are uploaded?",
+          tip: "Specific, doable action"
+        }
+      ],
+      formula: "When you [observation], I feel [feeling], because I need [need]. Would you [request]?",
+      practice: "Pick ONE low-stakes moment this week and use all four parts out loud. Even if it feels clunky."
+    },
+    {
+      id: 3,
+      title: "Feelings ≠ Thoughts",
+      icon: <Heart className="w-6 h-6" />,
+      time: "15 min",
+      objective: "Build vocabulary to express feelings accurately",
+      problem: [
+        { fake: "I feel ignored", real: "I feel sad/lonely/frustrated" },
+        { fake: "I feel like you don't respect me", real: "I feel hurt/disappointed" },
+        { fake: "I feel attacked", real: "I feel scared/defensive/angry" }
+      ],
+      feelings: {
+        met: ["relieved", "energized", "hopeful", "grateful", "confident", "proud", "appreciated", "valued"],
+        unmet: ["scared", "frustrated", "overwhelmed", "sad", "anxious", "worried", "disappointed", "discouraged"]
+      },
+      practice: "Start your next 1-on-1 with: 'I'm feeling ___ today because ___' (3 seconds, that's it)"
+    },
+    {
+      id: 4,
+      title: "Needs: The Universal Human Truths",
+      icon: <Lightbulb className="w-6 h-6" />,
+      time: "18 min",
+      objective: "Identify unmet needs driving all conflict",
+      insight: "All conflict = unmet needs trying to get met",
+      topNeeds: [
+        { need: "Trust", example: "I need to know you have this" },
+        { need: "Clarity", example: "I need to know the plan" },
+        { need: "Respect", example: "I need my time/expertise valued" },
+        { need: "Support", example: "I need help when I'm underwater" },
+        { need: "Recognition", example: "I need to know my work matters" },
+        { need: "Autonomy", example: "I need space to solve this my way" },
+        { need: "Collaboration", example: "I need us to work together" },
+        { need: "Rest", example: "I need breathing room" },
+        { need: "Growth", example: "I need to learn/improve" },
+        { need: "Integrity", example: "I need to do work I'm proud of" }
+      ],
+      shift: {
+        instead: "Why didn't you tell me the vendor changed the hotel?",
+        try: "I'm frustrated because I need transparency when plans shift—can we set a protocol?"
+      },
+      practice: "When you feel annoyed/hurt/frustrated, ask: 'What do I need right now that I'm not getting?' Write it down. Don't share yet. Just name it."
+    },
+    {
+      id: 5,
+      title: "Requests (Not Demands)",
+      icon: <MessageCircle className="w-6 h-6" />,
+      time: "17 min",
+      objective: "Make clear requests that invite collaboration",
+      difference: {
+        demand: "You need to check in with me daily or else.",
+        request: "Would you be willing to send me a 2-line update by EOD?",
+        test: "If they say 'no' and you get angry → it was a demand. If they say 'no' and you stay curious → it was a request."
+      },
+      anatomy: [
+        "✅ Positive action language (what you DO want, not what you don't)",
+        "✅ Specific and doable (not 'be more proactive')",
+        "✅ Time-bound (when do you need it?)"
+      ],
+      examples: [
+        { vague: "Communicate better", clean: "Would you Slack me when a client changes their mind?" },
+        { vague: "Be more responsible", clean: "Would you review the itinerary before sending it to me?" },
+        { vague: "Take this seriously", clean: "Would you join our pre-trip call so we're aligned?" }
+      ],
+      practice: "Before you say anything: 1) What do I want them to do? 2) Can I ask in one clear sentence? 3) Am I willing to hear 'no' and stay connected?"
+    },
+    {
+      id: 6,
+      title: "The Hardest Case: Junior → Senior Feedback",
+      icon: <Users className="w-6 h-6" />,
+      time: "20 min",
+      objective: "Navigate power dynamics with confidence",
+      whyHard: [
+        "Power dynamics",
+        "Fear of being labeled 'difficult'",
+        "Junior staff think: 'Who am I to tell them?'"
+      ],
+      insight: "Behind all judgments are unmet needs trying to get met.",
+      formula: [
+        {
+          step: "1. Acknowledge context",
+          example: "'I know you designed this process and it's been working for years...'"
+        },
+        {
+          step: "2. Share observation + feeling + need",
+          example: "'...but I'm noticing that when I have to enter trip details in 3 places, I feel stressed because I need to use my time efficiently.'"
+        },
+        {
+          step: "3. Make a request",
+          example: "'Would you be open to exploring a streamlined version, or hearing my idea?'"
+        }
+      ],
+      scenarios: [
+        "Junior ops asking senior ops to change a workflow",
+        "Coordinator asking director to loop them in earlier",
+        "Planner asking account lead for clearer client briefs"
+      ]
+    }
+  ];
+
+  const renderOverview = () => (
+    <div className="space-y-8">
+      <div className="bg-gradient-to-r from-purple-600 to-indigo-600 text-white p-8 rounded-lg">
+        <h1 className="text-3xl font-bold mb-4">Turning Feedback Into Medicine</h1>
+        <p className="text-xl mb-4">Without Breaking Your Team</p>
+        <p className="text-purple-100">A practical NVC system for high-pressure travel operations</p>
+      </div>
+
+      <div className="grid md:grid-cols-3 gap-6">
+        <div className="bg-white p-6 rounded-lg border-2 border-purple-200">
+          <h3 className="font-bold text-lg mb-2">⏱️ Time Commitment</h3>
+          <p className="text-gray-700">15-20 min per module (async) + 20 min monthly practice</p>
+        </div>
+        <div className="bg-white p-6 rounded-lg border-2 border-purple-200">
+          <h3 className="font-bold text-lg mb-2">📅 Practice Cadence</h3>
+          <p className="text-gray-700">Monthly town hall role-plays with rotating scenarios</p>
+        </div>
+        <div className="bg-white p-6 rounded-lg border-2 border-purple-200">
+          <h3 className="font-bold text-lg mb-2">🎯 Goal</h3>
+          <p className="text-gray-700">Hard conversations that build trust instead of resentment</p>
+        </div>
+      </div>
+
+      <div className="bg-yellow-50 border-l-4 border-yellow-500 p-6 rounded">
+        <h3 className="font-bold text-lg mb-2">⚡ Your Biggest Fear Addressed</h3>
+        <p className="mb-4 text-gray-800">"We'll focus on it for a time, then move on, and it never moves the needle."</p>
+        <p className="font-semibold text-gray-900">Here's how we prevent that:</p>
+        <ul className="mt-2 space-y-2 text-gray-700">
+          <li>• Make it the language of leadership (you use it, they will too)</li>
+          <li>• Tie to outcomes (track fewer blow-ups, faster resolution)</li>
+          <li>• Make it visible (posters, Slack channels, agendas)</li>
+          <li>• Celebrate publicly ("Sarah used NVC to resolve that issue")</li>
+          <li>• Revisit quarterly (20-min practice keeps it alive)</li>
+        </ul>
+      </div>
+
+      <div className="bg-white p-6 rounded-lg border">
+        <h3 className="font-bold text-xl mb-4">📚 Module Overview</h3>
+        <div className="space-y-3">
+          {modules.map((module) => (
+            <div key={module.id} className="flex items-center justify-between p-4 bg-gray-50 rounded hover:bg-gray-100 cursor-pointer" onClick={() => { setActiveSection('modules'); setActiveModule(module.id); }}>
+              <div className="flex items-center gap-4">
+                <div className="text-purple-600">{module.icon}</div>
+                <div>
+                  <div className="font-semibold">Module {module.id}: {module.title}</div>
+                  <div className="text-sm text-gray-600">{module.objective}</div>
+                </div>
+              </div>
+              <div className="flex items-center gap-4">
+                <span className="text-sm text-gray-500">{module.time}</span>
+                {completedModules.includes(module.id) && (
+                  <CheckCircle className="w-5 h-5 text-green-500" />
+                )}
+                <ChevronRight className="w-5 h-5 text-gray-400" />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+
+  const renderModules = () => {
+    const currentModule = modules.find(m => m.id === activeModule) || modules[0];
+    
+    return (
+      <div className="space-y-6">
+        <div className="bg-white p-6 rounded-lg border">
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center gap-4">
+              <div className="text-purple-600">{currentModule.icon}</div>
+              <div>
+                <h2 className="text-2xl font-bold">Module {currentModule.id}: {currentModule.title}</h2>
+                <p className="text-gray-600">{currentModule.objective}</p>
+              </div>
+            </div>
+            <div className="text-right">
+              <div className="text-sm text-gray-500">{currentModule.time}</div>
+              <button
+                onClick={() => markComplete(currentModule.id)}
+                className={`mt-2 px-4 py-2 rounded ${
+                  completedModules.includes(currentModule.id)
+                    ? 'bg-green-500 text-white'
+                    : 'bg-purple-600 text-white hover:bg-purple-700'
+                }`}
+              >
+                {completedModules.includes(currentModule.id) ? 'Completed ✓' : 'Mark Complete'}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {currentModule.id === 1 && (
+          <>
+            <div className="bg-blue-50 p-6 rounded-lg border border-blue-200">
+              <h3 className="font-bold text-lg mb-3 flex items-center gap-2">
+                <Book className="w-5 h-5" />
+                {currentModule.story.title}
+              </h3>
+              <p className="mb-4 text-gray-800">{currentModule.story.content}</p>
+              <p className="font-semibold text-blue-900">💡 {currentModule.story.lesson}</p>
+            </div>
+
+            <div className="bg-white p-6 rounded-lg border">
+              <h3 className="font-bold text-lg mb-4">The Hidden Pattern We All Fall Into</h3>
+              <p className="text-gray-700 mb-4">When something goes wrong, most of us have been trained since childhood to think in terms of <strong>who's to blame</strong>. This is what Marshall Rosenberg calls "life-alienating communication"—it disconnects us from what we actually need and prevents real solutions.</p>
+              
+              <div className="bg-yellow-50 p-4 rounded mb-4">
+                <h4 className="font-semibold mb-2">Example from your world:</h4>
+                <p className="text-gray-800 mb-2">A supplier confirms a hotel, but it turns out they never actually booked it. Client arrives to no reservation.</p>
+                <div className="mt-3 space-y-2">
+                  <div className="bg-white p-3 rounded">
+                    <p className="text-sm text-gray-600 mb-1">Typical response (life-alienating):</p>
+                    <p className="text-red-600 font-semibold">"How could you be so careless? This is completely unacceptable!"</p>
+                  </div>
+                  <div className="bg-white p-3 rounded">
+                    <p className="text-sm text-gray-600 mb-1">What actually happens:</p>
+                    <p className="text-gray-800">→ Team member feels attacked → Shuts down or gets defensive → You never learn what went wrong → Same mistake happens again</p>
+                  </div>
+                </div>
+              </div>
+
+              <h4 className="font-semibold mb-3 mt-6">Why This Matters in High-Pressure Environments</h4>
+              <p className="text-gray-700 mb-4">In your world, where one mistake can cost thousands of dollars and damage client relationships, the stakes feel enormous. The natural response is to come down hard—"This can't happen again!" But here's the paradox: <strong>the harder you come down, the less likely people are to tell you the truth next time.</strong></p>
+              
+              <div className="bg-red-50 p-4 rounded border-l-4 border-red-400">
+                <p className="font-semibold mb-2">The Cost You're Already Paying:</p>
+                <ul className="space-y-2 text-gray-800">
+                  <li>• Team members hide mistakes until they become crises</li>
+                  <li>• People stop bringing up process improvements for fear of being "difficult"</li>
+                  <li>• Talented staff leave because they feel unappreciated</li>
+                  <li>• You spend emotional energy being the "bad guy" instead of solving problems</li>
+                  <li>• The same issues keep happening because fear blocks learning</li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="bg-white p-6 rounded-lg border">
+              <h3 className="font-bold text-lg mb-4">Your Reality: What Happens Now</h3>
+              <p className="text-gray-700 mb-4">Let's look at three common scenarios in your company and trace what actually happens:</p>
+              <div className="space-y-6">
+                {currentModule.yourReality.map((item, idx) => (
+                  <div key={idx} className="border-l-4 border-red-400 pl-4">
+                    <div className="p-4 bg-red-50 rounded mb-3">
+                      <p className="font-semibold text-gray-900 mb-2">Scenario {idx + 1}: {item.situation}</p>
+                      <p className="text-gray-700">→ {item.impact}</p>
+                    </div>
+                    {idx === 0 && (
+                      <div className="bg-blue-50 p-4 rounded">
+                        <p className="text-sm font-semibold mb-2">What's really happening:</p>
+                        <p className="text-gray-800 text-sm">The manager is scared about client relationships and needs reassurance that the team is reliable. The planner is overwhelmed and needs support. Neither is getting what they need because the conversation stops at blame.</p>
+                      </div>
+                    )}
+                    {idx === 1 && (
+                      <div className="bg-blue-50 p-4 rounded">
+                        <p className="text-sm font-semibold mb-2">What's really happening:</p>
+                        <p className="text-gray-800 text-sm">The frustrated peer needs collaboration and wants to trust their teammate will follow through. The accused colleague may not even realize what's expected. The judgment creates distance instead of clarity.</p>
+                      </div>
+                    )}
+                    {idx === 2 && (
+                      <div className="bg-blue-50 p-4 rounded">
+                        <p className="text-sm font-semibold mb-2">What's really happening:</p>
+                        <p className="text-gray-800 text-sm">Junior staff see inefficiencies but fear speaking up will make them seem ungrateful or presumptuous. Senior staff never hear about fixable problems. Everyone loses.</p>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="bg-white p-6 rounded-lg border">
+              <h3 className="font-bold text-lg mb-4">The Observation vs. Evaluation Shift</h3>
+              <p className="text-gray-700 mb-4">The first step in NVC is learning to separate what we <strong>observe</strong> (facts a camera could record) from what we <strong>evaluate</strong> (our judgments about those facts).</p>
+              
+              <div className="space-y-4">
+                <div className="bg-gray-50 p-4 rounded">
+                  <h4 className="font-semibold mb-3">Practice Examples:</h4>
+                  <div className="space-y-3">
+                    <div>
+                      <p className="text-red-600 mb-1">❌ Evaluation: "You're always late with documents"</p>
+                      <p className="text-green-600">✓ Observation: "The client brief came in 2 days after our Monday deadline"</p>
+                    </div>
+                    <div>
+                      <p className="text-red-600 mb-1">❌ Evaluation: "You don't care about quality"</p>
+                      <p className="text-green-600">✓ Observation: "I found 4 spelling errors in the itinerary sent to the client"</p>
+                    </div>
+                    <div>
+                      <p className="text-red-600 mb-1">❌ Evaluation: "You're disorganized"</p>
+                      <p className="text-green-600">✓ Observation: "The supplier confirmations are in 3 different email threads and one Slack message"</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-yellow-50 p-4 rounded">
+                  <h4 className="font-semibold mb-2">Why This Works:</h4>
+                  <p className="text-gray-800">When you lead with observation, the other person can <strong>hear you</strong> instead of defending themselves. "4 spelling errors" is something we can fix together. "You don't care about quality" is something to argue about.</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-purple-50 p-6 rounded-lg border border-purple-200">
+              <h3 className="font-bold text-lg mb-4">A Real Situation: How It Could Go Differently</h3>
+              <div className="space-y-4">
+                <div className="bg-white p-4 rounded">
+                  <p className="text-sm text-gray-600 mb-2">The Situation:</p>
+                  <p className="text-gray-800">A planner sends a client itinerary with incorrect flight times. Client emails you directly, upset.</p>
+                </div>
+                
+                <div className="bg-red-50 p-4 rounded border-l-4 border-red-400">
+                  <p className="text-sm font-semibold mb-2">Old Way (Evaluation):</p>
+                  <p className="text-gray-800 mb-3">"This is completely unacceptable. You need to be more careful. We can't have these kinds of mistakes."</p>
+                  <p className="text-sm text-gray-600"><strong>Result:</strong> Planner apologizes, feels terrible, but you still don't know why it happened or how to prevent it.</p>
+                </div>
+                
+                <div className="bg-green-50 p-4 rounded border-l-4 border-green-400">
+                  <p className="text-sm font-semibold mb-2">New Way (Observation + Curiosity):</p>
+                  <p className="text-gray-800 mb-3">"I just got an email from the client—the itinerary shows a 2pm flight but they're actually on the 4pm. I'm concerned because this affects their whole schedule. Can you help me understand what happened?"</p>
+                  <p className="text-sm text-gray-600 mb-3"><strong>Result:</strong> You might discover: "The supplier changed the flight and I updated the internal doc but forgot to regenerate the PDF for the client." Now you can create a checklist or system to prevent this.</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-green-50 p-6 rounded-lg border border-green-200">
+              <h3 className="font-bold text-lg mb-3">🎯 This Week's Practice</h3>
+              <p className="text-gray-800 mb-4">{currentModule.keyPractice}</p>
+              
+              <div className="bg-white p-4 rounded mt-4">
+                <p className="font-semibold mb-2">Quick Exercise:</p>
+                <p className="text-gray-800 text-sm mb-3">Think of something that annoyed you this week. Write down:</p>
+                <ol className="space-y-2 text-sm text-gray-800">
+                  <li>1. Your first thought (probably an evaluation): _________________</li>
+                  <li>2. Just the facts (what happened): _________________</li>
+                  <li>3. Notice the difference in how these feel</li>
+                </ol>
+              </div>
+            </div>
+          </>
+        )}
+
+        {currentModule.id === 2 && (
+          <>
+            <div className="bg-white p-6 rounded-lg border">
+              <h3 className="font-bold text-lg mb-4">Understanding Your Response Options</h3>
+              <p className="text-gray-700 mb-4">Marshall Rosenberg identified that when we receive a message we don't like—criticism, blame, or even just disappointing news—we have exactly <strong>four options</strong> for how to respond. Most of us unconsciously choose options 1 or 2, which create suffering. NVC trains us to choose options 3 or 4, which create connection and solutions.</p>
+              
+              <div className="space-y-4 mb-6">
+                <div className="bg-red-50 p-4 rounded border-l-4 border-red-400">
+                  <p className="font-bold text-red-700 mb-2">Option 1: Blame Ourselves</p>
+                  <p className="text-gray-800 mb-2"><em>Example: Client says "This itinerary is confusing." You think: "I'm such an idiot. I can never get anything right."</em></p>
+                  <p className="text-sm text-gray-700"><strong>Result:</strong> Guilt, shame, stuck. You feel terrible but don't learn how to improve.</p>
+                </div>
+
+                <div className="bg-red-50 p-4 rounded border-l-4 border-red-400">
+                  <p className="font-bold text-red-700 mb-2">Option 2: Blame Others</p>
+                  <p className="text-gray-800 mb-2"><em>Example: Client says "This itinerary is confusing." You think: "They're being ridiculous. They just don't read carefully."</em></p>
+                  <p className="text-sm text-gray-700"><strong>Result:</strong> Anger, resentment, distance. The relationship deteriorates.</p>
+                </div>
+
+                <div className="bg-green-50 p-4 rounded border-l-4 border-green-400">
+                  <p className="font-bold text-green-700 mb-2">Option 3: Sense Our Own Feelings & Needs</p>
+                  <p className="text-gray-800 mb-2"><em>Example: Client says "This itinerary is confusing." You think: "I'm feeling anxious because I need to know my work is clear and helpful."</em></p>
+                  <p className="text-sm text-gray-700"><strong>Result:</strong> Clarity, power, growth. You understand what matters to you and can respond effectively.</p>
+                </div>
+
+                <div className="bg-green-50 p-4 rounded border-l-4 border-green-400">
+                  <p className="font-bold text-green-700 mb-2">Option 4: Sense Their Feelings & Needs</p>
+                  <p className="text-gray-800 mb-2"><em>Example: Client says "This itinerary is confusing." You think: "They sound frustrated. They probably need clarity so they can feel confident about their trip."</em></p>
+                  <p className="text-sm text-gray-700"><strong>Result:</strong> Connection, solutions, trust. You can address what they actually need.</p>
+                </div>
+              </div>
+
+              <div className="bg-blue-50 p-4 rounded">
+                <p className="font-semibold mb-2">💡 Key Insight:</p>
+                <p className="text-gray-800">Options 3 and 4 are NVC. Notice that <strong>neither involves judging anyone as right or wrong</strong>. Both keep you connected to what's alive—feelings and needs—instead of getting stuck in who's to blame.</p>
+              </div>
+            </div>
+
+            <div className="bg-purple-50 p-6 rounded-lg border-2 border-purple-300">
+              <h3 className="font-bold text-xl mb-4 text-center">The NVC Formula</h3>
+              <p className="text-lg text-center font-mono bg-white p-4 rounded border-2 border-purple-400 mb-4">
+                {currentModule.formula}
+              </p>
+              <p className="text-gray-700 text-center">This is your new operating system for feedback. Let's break down each component...</p>
+            </div>
+
+            <div className="bg-white p-6 rounded-lg border">
+              <h3 className="font-bold text-lg mb-4">The Four Components in Detail</h3>
+              <div className="space-y-6">
+                {currentModule.components.map((comp, idx) => (
+                  <div key={idx} className="border rounded-lg overflow-hidden">
+                    <div className="bg-purple-100 p-4">
+                      <h4 className="font-bold text-purple-900 text-lg">{idx + 1}. {comp.name}</h4>
+                      <p className="text-sm text-purple-700 italic mt-1">💡 {comp.tip}</p>
+                    </div>
+                    <div className="p-4 space-y-3">
+                      <div className="bg-red-50 p-3 rounded">
+                        <p className="text-xs text-gray-600 mb-1">❌ Common mistake:</p>
+                        <p className="text-gray-800 font-mono text-sm">{comp.wrong}</p>
+                      </div>
+                      <div className="bg-green-50 p-3 rounded">
+                        <p className="text-xs text-gray-600 mb-1">✓ NVC way:</p>
+                        <p className="text-gray-900 font-mono text-sm font-semibold">{comp.right}</p>
+                      </div>
+                      
+                      {idx === 0 && (
+                        <div className="bg-yellow-50 p-3 rounded mt-3">
+                          <p className="text-sm font-semibold mb-2">More examples:</p>
+                          <div className="space-y-2 text-sm">
+                            <p><span className="text-red-600">✗</span> "You're always disorganized"</p>
+                            <p><span className="text-green-600">✓</span> "I see 3 different versions of this document in Slack"</p>
+                            <p className="text-xs text-gray-600 italic mt-2">Notice: observations are specific and verifiable. Anyone could confirm whether these facts are true.</p>
+                          </div>
+                        </div>
+                      )}
+                      
+                      {idx === 1 && (
+                        <div className="bg-yellow-50 p-3 rounded mt-3">
+                          <p className="text-sm font-semibold mb-2">More examples:</p>
+                          <div className="space-y-2 text-sm">
+                            <p><span className="text-red-600">✗</span> "I feel like you're being difficult" (this is a thought)</p>
+                            <p><span className="text-green-600">✓</span> "I feel frustrated" (this is an emotion)</p>
+                            <p className="text-xs text-gray-600 italic mt-2">Test: Can you point to a place in your body where you feel it? If yes, it's probably a real feeling.</p>
+                          </div>
+                        </div>
+                      )}
+                      
+                      {idx === 2 && (
+                        <div className="bg-yellow-50 p-3 rounded mt-3">
+                          <p className="text-sm font-semibold mb-2">More examples:</p>
+                          <div className="space-y-2 text-sm">
+                            <p><span className="text-red-600">✗</span> "Because you should know better" (judgment)</p>
+                            <p><span className="text-green-600">✓</span> "Because I need to trust our team will catch errors" (need)</p>
+                            <p className="text-xs text-gray-600 italic mt-2">Needs are universal—everyone understands the need for trust, clarity, support, etc.</p>
+                          </div>
+                        </div>
+                      )}
+                      
+                      {idx === 3 && (
+                        <div className="bg-yellow-50 p-3 rounded mt-3">
+                          <p className="text-sm font-semibold mb-2">More examples:</p>
+                          <div className="space-y-2 text-sm">
+                            <p><span className="text-red-600">✗</span> "Don't make this mistake again" (vague demand)</p>
+                            <p><span className="text-green-600">✓</span> "Would you be willing to add a final review step before sending to clients?" (specific request)</p>
+                            <p className="text-xs text-gray-600 italic mt-2">Requests are doable actions, not character changes. They answer: "What specific thing could help meet my need?"</p>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="bg-white p-6 rounded-lg border">
+              <h3 className="font-bold text-lg mb-4">Putting It All Together: Real Scenarios</h3>
+              
+              <div className="space-y-6">
+                <div className="border-l-4 border-blue-400 pl-4">
+                  <p className="font-semibold mb-2">Scenario 1: Late supplier confirmation</p>
+                  <div className="bg-gray-50 p-4 rounded space-y-3">
+                    <div>
+                      <p className="text-xs text-gray-600 mb-1">Instead of:</p>
+                      <p className="text-red-600 text-sm">"You're being irresponsible. You know we need these on time!"</p>
+                    </div>
+                    <div>
+                      <p className="text-xs text-gray-600 mb-1">Try:</p>
+                      <div className="bg-white p-3 rounded text-sm">
+                        <p className="mb-1"><span className="font-semibold">Observation:</span> "When the hotel confirmation came in 3 hours after our deadline,"</p>
+                        <p className="mb-1"><span className="font-semibold">Feeling:</span> "I felt worried,"</p>
+                        <p className="mb-1"><span className="font-semibold">Need:</span> "because I need to trust we can deliver on time for clients,"</p>
+                        <p><span className="font-semibold">Request:</span> "Would you be willing to let me know if you're running behind so we can problem-solve together?"</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="border-l-4 border-blue-400 pl-4">
+                  <p className="font-semibold mb-2">Scenario 2: Colleague not sharing information</p>
+                  <div className="bg-gray-50 p-4 rounded space-y-3">
+                    <div>
+                      <p className="text-xs text-gray-600 mb-1">Instead of:</p>
+                      <p className="text-red-600 text-sm">"You never communicate. I'm always the last to know!"</p>
+                    </div>
+                    <div>
+                      <p className="text-xs text-gray-600 mb-1">Try:</p>
+                      <div className="bg-white p-3 rounded text-sm">
+                        <p className="mb-1"><span className="font-semibold">Observation:</span> "When I found out about the client's itinerary change from the client instead of from you,"</p>
+                        <p className="mb-1"><span className="font-semibold">Feeling:</span> "I felt caught off guard,"</p>
+                        <p className="mb-1"><span className="font-semibold">Need:</span> "because I need to stay in the loop so I can support you if issues come up,"</p>
+                        <p><span className="font-semibold">Request:</span> "Would you be willing to loop me in via quick Slack update when client requests change?"</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="border-l-4 border-blue-400 pl-4">
+                  <p className="font-semibold mb-2">Scenario 3: Direct report seems overwhelmed</p>
+                  <div className="bg-gray-50 p-4 rounded space-y-3">
+                    <div>
+                      <p className="text-xs text-gray-600 mb-1">Instead of:</p>
+                      <p className="text-red-600 text-sm">"You need to manage your time better."</p>
+                    </div>
+                    <div>
+                      <p className="text-xs text-gray-600 mb-1">Try:</p>
+                      <div className="bg-white p-3 rounded text-sm">
+                        <p className="mb-1"><span className="font-semibold">Observation:</span> "When I see you here at 8pm three nights this week,"</p>
+                        <p className="mb-1"><span className="font-semibold">Feeling:</span> "I feel concerned,"</p>
+                        <p className="mb-1"><span className="font-semibold">Need:</span> "because I value your wellbeing and need to know you're not burning out,"</p>
+                        <p><span className="font-semibold">Request:</span> "Would you be willing to talk about your workload so we can see if anything needs to shift?"</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-yellow-50 p-6 rounded-lg border border-yellow-300">
+              <h3 className="font-bold text-lg mb-3">⚠️ Common Pitfall: It Will Feel Awkward At First</h3>
+              <p className="text-gray-800 mb-3">When you first use NVC, it may feel:</p>
+              <ul className="space-y-2 text-gray-800 mb-4">
+                <li>• Slow and clunky (you're translating old habits into new ones)</li>
+                <li>• Overly formal (you're being more intentional with words)</li>
+                <li>• Vulnerable (you're sharing feelings instead of judgments)</li>
+              </ul>
+              <p className="font-semibold text-gray-900">This is normal and temporary.</p>
+              <p className="text-gray-800 mt-2">After 4-6 uses, the structure will become second nature. After 20+ uses, you'll forget you're even using a "formula."</p>
+            </div>
+
+            <div className="bg-green-50 p-6 rounded-lg border border-green-200">
+              <h3 className="font-bold text-lg mb-3">🎯 This Week's Practice</h3>
+              <p className="text-gray-800 mb-4">{currentModule.practice}</p>
+              
+              <div className="bg-white p-4 rounded">
+                <p className="font-semibold mb-3">Starter Script (keep on desk):</p>
+                <div className="space-y-1 text-sm font-mono bg-purple-50 p-3 rounded">
+                  <p>"When [what I saw/heard],"</p>
+                  <p>"I felt [emotion],"</p>
+                  <p>"because I'm needing [universal need]."</p>
+                  <p>"Would you be willing to [specific action]?"</p>
+                </div>
+              </div>
+            </div>
+          </>
+        )}
+
+        {currentModule.id === 3 && (
+          <>
+            <div className="bg-red-50 p-6 rounded-lg border border-red-200">
+              <h3 className="font-bold text-lg mb-4">❌ These Are NOT Feelings</h3>
+              <div className="space-y-3">
+                {currentModule.problem.map((item, idx) => (
+                  <div key={idx} className="bg-white p-3 rounded">
+                    <p className="text-gray-700">
+                      <span className="line-through text-red-600">{item.fake}</span>
+                      <span className="mx-2">→</span>
+                      <span className="font-semibold text-green-600">{item.real}</span>
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="bg-white p-6 rounded-lg border">
+              <h3 className="font-bold text-lg mb-4">✅ Real Feelings Vocabulary</h3>
+              <div className="grid md:grid-cols-2 gap-6">
+                <div className="bg-green-50 p-4 rounded">
+                  <h4 className="font-bold mb-3 text-green-700">When Needs ARE Met</h4>
+                  <div className="flex flex-wrap gap-2">
+                    {currentModule.feelings.met.map((feeling, idx) => (
+                      <span key={idx} className="px-3 py-1 bg-green-200 rounded-full text-sm">{feeling}</span>
+                    ))}
+                  </div>
+                </div>
+                <div className="bg-orange-50 p-4 rounded">
+                  <h4 className="font-bold mb-3 text-orange-700">When Needs are NOT Met</h4>
+                  <div className="flex flex-wrap gap-2">
+                    {currentModule.feelings.unmet.map((feeling, idx) => (
+                      <span key={idx} className="px-3 py-1 bg-orange-200 rounded-full text-sm">{feeling}</span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-green-50 p-6 rounded-lg border border-green-200">
+              <h3 className="font-bold text-lg mb-3">🎯 This Week's Practice</h3>
+              <p className="text-gray-800">{currentModule.practice}</p>
+            </div>
+          </>
+        )}
+
+        {currentModule.id === 4 && (
+          <>
+            <div className="bg-purple-50 p-6 rounded-lg border-2 border-purple-300">
+              <h3 className="font-bold text-xl mb-3 text-center">💡 The Breakthrough</h3>
+              <p className="text-lg text-center font-semibold text-purple-900">{currentModule.insight}</p>
+            </div>
+
+            <div className="bg-white p-6 rounded-lg border">
+              <h3 className="font-bold text-lg mb-4">Top 10 Needs in Travel Operations</h3>
+              <div className="grid md:grid-cols-2 gap-4">
+                {currentModule.topNeeds.map((item, idx) => (
+                  <div key={idx} className="p-4 bg-purple-50 rounded border border-purple-200">
+                    <p className="font-bold text-purple-700 mb-1">{idx + 1}. {item.need}</p>
+                    <p className="text-sm text-gray-700 italic">"{item.example}"</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="bg-blue-50 p-6 rounded-lg border border-blue-200">
+              <h3 className="font-bold text-lg mb-4">The Shift in Action</h3>
+              <div className="space-y-3">
+                <div className="bg-white p-4 rounded">
+                  <p className="text-sm text-gray-600 mb-1">Instead of:</p>
+                  <p className="text-red-600 font-mono">"{currentModule.shift.instead}"</p>
+                </div>
+                <div className="bg-white p-4 rounded">
+                  <p className="text-sm text-gray-600 mb-1">Try:</p>
+                  <p className="text-green-600 font-mono font-semibold">"{currentModule.shift.try}"</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-green-50 p-6 rounded-lg border border-green-200">
+              <h3 className="font-bold text-lg mb-3">🎯 This Week's Practice</h3>
+              <p className="text-gray-800">{currentModule.practice}</p>
+            </div>
+          </>
+        )}
+
+        {currentModule.id === 5 && (
+          <>
+            <div className="bg-yellow-50 p-6 rounded-lg border border-yellow-300">
+              <h3 className="font-bold text-lg mb-4">Demand vs. Request: How to Tell</h3>
+              <div className="space-y-4">
+                <div className="bg-white p-4 rounded">
+                  <p className="font-semibold text-red-600 mb-2">DEMAND:</p>
+                  <p className="font-mono">{currentModule.difference.demand}</p>
+                </div>
+                <div className="bg-white p-4 rounded">
+                  <p className="font-semibold text-green-600 mb-2">REQUEST:</p>
+                  <p className="font-mono">{currentModule.difference.request}</p>
+                </div>
+                <div className="bg-blue-100 p-4 rounded">
+                  <p className="font-semibold mb-2">🧪 The Test:</p>
+                  <p className="text-gray-800">{currentModule.difference.test}</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-white p-6 rounded-lg border">
+              <h3 className="font-bold text-lg mb-4">Anatomy of a Clean Request</h3>
+              <div className="space-y-2">
+                {currentModule.anatomy.map((item, idx) => (
+                  <div key={idx} className="p-3 bg-green-50 rounded text-gray-800">{item}</div>
+                ))}
+              </div>
+            </div>
+
+            <div className="bg-white p-6 rounded-lg border">
+              <h3 className="font-bold text-lg mb-4">From Vague to Clean</h3>
+              <div className="space-y-4">
+                {currentModule.examples.map((ex, idx) => (
+                  <div key={idx} className="grid md:grid-cols-2 gap-4">
+                    <div className="p-4 bg-red-50 rounded border-l-4 border-red-400">
+                      <p className="text-xs text-gray-600 mb-1">Vague:</p>
+                      <p className="font-mono text-red-700">"{ex.vague}"</p>
+                    </div>
+                    <div className="p-4 bg-green-50 rounded border-l-4 border-green-400">
+                      <p className="text-xs text-gray-600 mb-1">Clean:</p>
+                      <p className="font-mono text-green-700 font-semibold">"{ex.clean}"</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="bg-green-50 p-6 rounded-lg border border-green-200">
+              <h3 className="font-bold text-lg mb-3">🎯 This Week's Practice</h3>
+              <p className="text-gray-800">{currentModule.practice}</p>
+            </div>
+          </>
+        )}
+
+        {currentModule.id === 6 && (
+          <>
+            <div className="bg-red-50 p-6 rounded-lg border border-red-200">
+              <h3 className="font-bold text-lg mb-4">Why This Is Hard</h3>
+              <div className="space-y-2">
+                {currentModule.whyHard.map((reason, idx) => (
+                  <div key={idx} className="flex items-center gap-2 text-gray-800">
+                    <span className="text-red-500">•</span>
+                    <span>{reason}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="bg-purple-50 p-6 rounded-lg border-2 border-purple-300">
+              <h3 className="font-bold text-xl mb-3 text-center">💡 Marshall's Insight</h3>
+              <p className="text-lg text-center font-semibold text-purple-900">{currentModule.insight}</p>
+            </div>
+
+            <div className="bg-white p-6 rounded-lg border">
+              <h3 className="font-bold text-lg mb-4">The 3-Step Formula</h3>
+              <div className="space-y-4">
+                {currentModule.formula.map((step, idx) => (
+                  <div key={idx} className="p-4 bg-blue-50 rounded border-l-4 border-blue-400">
+                    <p className="font-bold text-blue-700 mb-2">{step.step}</p>
+                    <p className="font-mono text-gray-800 italic">{step.example}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="bg-white p-6 rounded-lg border">
+              <h3 className="font-bold text-lg mb-4">Role-Play Scenarios (Monthly Practice)</h3>
+              <div className="space-y-2">
+                {currentModule.scenarios.map((scenario, idx) => (
+                  <div key={idx} className="p-3 bg-purple-50 rounded flex items-start gap-2">
+                    <span className="font-bold text-purple-600">{idx + 1}.</span>
+                    <span className="text-gray-800">{scenario}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </>
+        )}
+
+        <div className="flex justify-between mt-8">
+          <button
+            onClick={() => setActiveModule(Math.max(1, currentModule.id - 1))}
+            disabled={currentModule.id === 1}
+            className="px-6 py-3 bg-gray-200 rounded hover:bg-gray-300 disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            ← Previous Module
+          </button>
+          <button
+            onClick={() => setActiveModule(Math.min(6, currentModule.id + 1))}
+            disabled={currentModule.id === 6}
+            className="px-6 py-3 bg-purple-600 text-white rounded hover:bg-purple-700 disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            Next Module →
+          </button>
+        </div>
+      </div>
+    );
+  };
+
+  const renderResources = () => (
+    <div className="space-y-6">
+      <div className="bg-white p-6 rounded-lg border">
+        <h2 className="text-2xl font-bold mb-4">Quick Reference Guides</h2>
+        
+        <div className="space-y-6">
+          <div className="p-6 bg-purple-50 rounded-lg border-2 border-purple-300">
+            <h3 className="font-bold text-xl mb-4 text-center">The NVC Formula</h3>
+            <p className="text-lg text-center font-mono bg-white p-4 rounded">
+              When you [observation], I feel [feeling], because I need [need]. Would you [request]?
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="bg-white p-6 rounded-lg border">
+              <h3 className="font-bold text-lg mb-4">Feelings Inventory</h3>
+              <div className="space-y-3">
+                <div>
+                  <p className="font-semibold text-red-600 mb-2">Mad:</p>
+                  <p className="text-sm">frustrated, annoyed, irritated, resentful</p>
+                </div>
+                <div>
+                  <p className="font-semibold text-blue-600 mb-2">Sad:</p>
+                  <p className="text-sm">disappointed, discouraged, hopeless</p>
+                </div>
+                <div>
+                  <p className="font-semibold text-orange-600 mb-2">Scared:</p>
+                  <p className="text-sm">anxious, worried, overwhelmed, tense</p>
+                </div>
+                <div>
+                  <p className="font-semibold text-green-600 mb-2">Glad:</p>
+                  <p className="text-sm">relieved, grateful, hopeful, energized</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-white p-6 rounded-lg border">
+              <h3 className="font-bold text-lg mb-4">Needs Inventory</h3>
+              <div className="flex flex-wrap gap-2">
+                {["Trust", "Clarity", "Respect", "Support", "Recognition", "Autonomy", "Collaboration", "Rest", "Growth", "Integrity"].map((need, idx) => (
+                  <span key={idx} className="px-3 py-1 bg-purple-100 rounded-full text-sm">{need}</span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-white p-6 rounded-lg border">
+            <h3 className="font-bold text-lg mb-4">Observation vs. Evaluation</h3>
+            <div className="space-y-3">
+              <div className="flex items-start gap-4">
+                <span className="text-red-500 text-2xl">✗</span>
+                <div>
+                  <p className="text-red-600">"You're careless"</p>
+                  <p className="text-xs text-gray-600">Evaluation/judgment</p>
+                </div>
+                <span className="text-gray-400 text-xl">→</span>
+                <div>
+                  <p className="text-green-600 font-semibold">"The itinerary had 3 wrong dates"</p>
+                  <p className="text-xs text-gray-600">Observable fact</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-4">
+                <span className="text-red-500 text-2xl">✗</span>
+                <div>
+                  <p className="text-red-600">"You never follow up"</p>
+                  <p className="text-xs text-gray-600">Exaggeration</p>
+                </div>
+                <span className="text-gray-400 text-xl">→</span>
+                <div>
+                  <p className="text-green-600 font-semibold">"I haven't heard back on the last 2 emails"</p>
+                  <p className="text-xs text-gray-600">Specific observation</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="bg-white p-6 rounded-lg border">
+        <h2 className="text-2xl font-bold mb-4">Monthly Practice Format</h2>
+        <div className="space-y-4">
+          <div className="p-4 bg-blue-50 rounded">
+            <h4 className="font-bold mb-2">📅 20-Minute Town Hall Structure</h4>
+            <div className="space-y-2 text-gray-800">
+              <p><strong>5 min:</strong> Quick refresher (spotlight 1 component)</p>
+              <p><strong>10 min:</strong> Role-play in pairs (rotating scenarios)</p>
+              <p><strong>5 min:</strong> Debrief as group (what landed? what felt awkward?)</p>
+            </div>
+          </div>
+
+          <div className="p-4 bg-purple-50 rounded">
+            <h4 className="font-bold mb-3">🎭 Rotating Scenario Bank</h4>
+            <div className="space-y-2">
+              {[
+                "Month 1: Missed deadline conversation",
+                "Month 2: Client complaint about team member",
+                "Month 3: Peer not following process",
+                "Month 4: Junior asking senior to change something",
+                "Month 5: Manager giving critical feedback",
+                "Month 6: Supplier dropped the ball, client furious"
+              ].map((scenario, idx) => (
+                <p key={idx} className="text-gray-800">• {scenario}</p>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="bg-gradient-to-r from-green-500 to-emerald-600 text-white p-6 rounded-lg">
+        <h2 className="text-2xl font-bold mb-4">Anti-Fade Mechanisms</h2>
+        <div className="space-y-3">
+          <div className="bg-white/10 p-4 rounded">
+            <p className="font-semibold mb-1">1. Embed in 1-on-1s</p>
+            <p className="text-sm">Manager asks: "What's one thing you need from me this week?"</p>
+          </div>
+          <div className="bg-white/10 p-4 rounded">
+            <p className="font-semibold mb-1">2. Add to retros/debriefs</p>
+            <p className="text-sm">"What worked? What didn't? What did we need that we didn't have?"</p>
+          </div>
+          <div className="bg-white/10 p-4 rounded">
+            <p className="font-semibold mb-1">3. Create visual reminders</p>
+            <p className="text-sm">Laminate cheat sheets. Put in every conference room.</p>
+          </div>
+          <div className="bg-white/10 p-4 rounded">
+            <p className="font-semibold mb-1">4. Slack Channel: #nvc-wins</p>
+            <p className="text-sm">Share when hard conversations go well.</p>
+          </div>
+          <div className="bg-white/10 p-4 rounded">
+            <p className="font-semibold mb-1">5. Leadership Scorecard</p>
+            <p className="text-sm">Track: "How many NVC conversations did I have this month?"</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 to-indigo-50">
+      <div className="max-w-6xl mx-auto p-6">
+        {/* Navigation */}
+        <div className="bg-white rounded-lg shadow-lg mb-6">
+          <div className="flex border-b">
+            <button
+              onClick={() => setActiveSection('overview')}
+              className={`flex-1 py-4 px-6 font-semibold transition-colors ${
+                activeSection === 'overview'
+                  ? 'bg-purple-600 text-white'
+                  : 'text-gray-600 hover:bg-gray-50'
+              }`}
+            >
+              Overview
+            </button>
+            <button
+              onClick={() => setActiveSection('modules')}
+              className={`flex-1 py-4 px-6 font-semibold transition-colors ${
+                activeSection === 'modules'
+                  ? 'bg-purple-600 text-white'
+                  : 'text-gray-600 hover:bg-gray-50'
+              }`}
+            >
+              Training Modules
+            </button>
+            <button
+              onClick={() => setActiveSection('resources')}
+              className={`flex-1 py-4 px-6 font-semibold transition-colors ${
+                activeSection === 'resources'
+                  ? 'bg-purple-600 text-white'
+                  : 'text-gray-600 hover:bg-gray-50'
+              }`}
+            >
+              Resources & Tools
+            </button>
+          </div>
+        </div>
+
+        {/* Content */}
+        <div className="bg-white rounded-lg shadow-lg p-8">
+          {activeSection === 'overview' && renderOverview()}
+          {activeSection === 'modules' && renderModules()}
+          {activeSection === 'resources' && renderResources()}
+        </div>
+
+        {/* Progress Footer */}
+        <div className="mt-6 bg-white rounded-lg shadow p-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-sm text-gray-600">Progress</p>
+              <p className="font-bold text-lg">
+                {completedModules.length} of {modules.length} modules completed
+              </p>
+            </div>
+            <div className="flex gap-2">
+              {modules.map((module) => (
+                <div
+                  key={module.id}
+                  className={`w-12 h-12 rounded-full flex items-center justify-center font-bold ${
+                    completedModules.includes(module.id)
+                      ? 'bg-green-500 text-white'
+                      : 'bg-gray-200 text-gray-600'
+                  }`}
+                >
+                  {module.id}
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="mt-3 bg-gray-200 rounded-full h-2">
+            <div
+              className="bg-purple-600 h-2 rounded-full transition-all duration-500"
+              style={{ width: `${(completedModules.length / modules.length) * 100}%` }}
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<NVCTrainingSystem />);
+  </script>
+</body>
+</html>
