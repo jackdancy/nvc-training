@@ -11,7 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Everything lives in **`index.html`** — a self-contained HTML file with inline JSX:
 
 - **React 18** + **ReactDOM** via unpkg CDN (UMD builds)
-- **Babel standalone** for in-browser JSX transpilation (`<script type="text/babel">`)
+- **Babel standalone** (pinned to v7.24.0) for in-browser JSX transpilation (`<script type="text/babel">`)
 - **Tailwind CSS** via CDN
 - **Lucide React** icons via unpkg UMD bundle (pinned to v0.263.1). Exposed as `LucideReact` global; requires `window.react = window.React` alias set before loading.
 - Single root component `NVCTrainingSystem` rendered into `<div id="root">`
@@ -32,4 +32,4 @@ There is no `package.json`, no build step, no bundler. To develop, edit `index.h
 
 ## CDN Dependency Notes
 
-Pin CDN dependencies to specific versions to avoid breakage. The `@latest` tag on unpkg can resolve to versions with removed/restructured files (this caused a site outage when Lucide removed their UMD bundle).
+Pin CDN dependencies to specific versions to avoid breakage. Unpinned versions have caused site outages twice: Lucide removed their UMD bundle, and a newer Babel standalone broke in-browser transpilation with import statement errors.
